@@ -46,26 +46,18 @@ export default function About() {
       </div>
 
       <div className="relative z-10 mx-auto w-full max-w-6xl px-[clamp(1rem,5vw,2rem)] sm:px-[clamp(1.25rem,6vw,2.5rem)] lg:px-8">
-        <header className="mb-14 md:mb-16">
-          <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-            <div>
-              <p className="mb-3 font-mono text-sm tracking-wide" style={{ color: 'var(--text-dim)' }}>
-                01. about_me
-              </p>
-              <h2 className="text-[clamp(1.75rem,4vw,2.75rem)] font-bold tracking-tight" style={{ color: 'var(--text)' }}>
-                About{' '}
-                <span className="gradient-text">me</span>
-                <span style={{ color: 'var(--text-dim)' }}>.</span>
-              </h2>
-              <p className="mt-3 max-w-xl text-sm sm:text-base" style={{ color: 'var(--text-muted)' }}>
-                A bit about who I am, how I work, and what I bring to a team.
-              </p>
-            </div>
-            <div
-              className="hidden h-px w-full max-w-xs bg-gradient-to-r from-transparent via-white/25 to-transparent md:block md:max-w-md"
-              aria-hidden
-            />
-          </div>
+        <header className="mb-14 text-center md:mb-16">
+          <p className="mb-2 font-mono text-sm" style={{ color: 'var(--text-dim)' }}>
+            01. about_me
+          </p>
+          <h2 className="text-3xl font-bold sm:text-4xl" style={{ color: 'var(--text)' }}>
+            About{' '}
+            <span className="gradient-text">me</span>
+            <span style={{ color: 'var(--text-dim)' }}>.</span>
+          </h2>
+          <p className="mx-auto mt-3 max-w-xl text-sm sm:text-base" style={{ color: 'var(--text-muted)' }}>
+            A bit about who I am, how I work, and what I bring to a team.
+          </p>
         </header>
 
         <div className="grid items-start gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-16">

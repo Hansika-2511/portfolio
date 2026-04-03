@@ -10,8 +10,8 @@ export const site = {
   heroBio:
     'A full-stack developer who builds scalable web applications with Angular, React, Node.js, and cloud infrastructure — now exploring the AI frontier.',
   social: {
-    github: 'https://github.com',
-    linkedin: 'https://linkedin.com/in/hansika-g-a-054b4025b',
+    github: 'https://github.com/Hansika-2511',
+    linkedin: 'https://www.linkedin.com/in/hansika-g-a-054b4025b/',
   },
   about: {
     intro:

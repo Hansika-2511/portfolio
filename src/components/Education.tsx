@@ -2,60 +2,65 @@
 
 const education = [
   {
-    degree: 'Bachelor of Engineering – Computer Science',
-    institution: 'L.J. Institute of Engineering and Technology',
-    period: '2017 – 2021',
-    grade: 'First Class',
-    icon: '🎓',
-    highlights: ['Data Structures & Algorithms', 'Operating Systems', 'Database Management', 'Software Engineering'],
+    institution: 'Sir M. Visvesvaraya Institute of Technology',
+    location: 'Bengaluru, KA',
+    degree: 'Bachelor of Engineering',
+    period: 'Aug. 2021 – May 2025',
   },
   {
-    degree: 'Higher Secondary Education (Science)',
-    institution: "St. Xavier's High School",
-    period: '2015 – 2017',
-    grade: 'Distinction',
-    icon: '📚',
-    highlights: ['Physics', 'Chemistry', 'Mathematics', 'Computer Science'],
+    institution: 'Sree Vijaya PU College',
+    location: 'Bengaluru, KA',
+    degree: 'Pre-University',
+    period: 'Jun. 2019 – May 2021',
   },
-];
+  {
+    institution: 'Kishora Vidya Bhavana',
+    location: 'Bengaluru, KA',
+    degree: 'SSLC',
+    period: 'Jun. 2017 – May 2019',
+  },
+] as const;
 
 export default function Education() {
   return (
-    <section id="education" className="py-24 px-4 sm:px-6" style={{ backgroundColor: 'var(--bg-alt)' }}>
-      <div className="max-w-4xl mx-auto">
-        <div className="text-center mb-16">
+    <section
+      id="education"
+      className="px-4 pb-10 pt-6 sm:px-6 sm:pb-12 sm:pt-8 md:pb-14 md:pt-10"
+      style={{ backgroundColor: 'var(--bg-alt)' }}
+    >
+      <div className="mx-auto max-w-4xl">
+        <div className="mb-16 text-center">
           <p className="mb-2 font-mono text-sm" style={{ color: 'var(--text-dim)' }}>
             03. education
           </p>
-          <h2 className="text-3xl sm:text-4xl font-bold">
+          <h2 className="text-3xl font-bold sm:text-4xl">
             My <span className="gradient-text">Education</span>
           </h2>
         </div>
 
-        <div className="space-y-6">
-          {education.map((edu, i) => (
-            <div key={i} className="rounded-xl p-6 card-hover flex gap-5 border" style={{ backgroundColor: 'var(--card)', borderColor: 'var(--border)' }}>
-              <div className="text-4xl flex-shrink-0">{edu.icon}</div>
-              <div className="flex-1">
-                <div className="flex flex-wrap justify-between gap-2 mb-2">
-                  <div>
-                    <h3 className="text-base font-semibold" style={{ color: 'var(--text)' }}>{edu.degree}</h3>
-                    <p className="text-sm" style={{ color: 'var(--text-muted)' }}>
-                      {edu.institution}
-                    </p>
-                  </div>
-                  <div className="text-right">
-                    <span className="text-sm font-mono block" style={{ color: 'var(--text-dim)' }}>{edu.period}</span>
-                    <span className="mt-1 block text-xs text-white/60">{edu.grade}</span>
-                  </div>
-                </div>
-                <div className="flex flex-wrap gap-2 mt-3">
-                  {edu.highlights.map((h) => (
-                    <span key={h} className="text-xs px-2 py-1 rounded border font-mono" style={{ backgroundColor: 'var(--bg)', borderColor: 'var(--border)', color: 'var(--text-dim)' }}>
-                      {h}
-                    </span>
-                  ))}
-                </div>
+        {/* Same inset as experience cards (timeline gutter) so edges line up */}
+        <div className="space-y-8 pl-14 sm:pl-24">
+          {education.map((edu) => (
+            <div
+              key={`${edu.institution}-${edu.period}`}
+              className="card-hover rounded-xl border p-6"
+              style={{ backgroundColor: 'var(--card)', borderColor: 'var(--border)' }}
+            >
+              <div className="mb-2 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                <h3 className="text-base font-semibold sm:text-lg" style={{ color: 'var(--text)' }}>
+                  {edu.institution}
+                </h3>
+                <span className="shrink-0 text-sm" style={{ color: 'var(--text-muted)' }}>
+                  {edu.location}
+                </span>
+              </div>
+              <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                <p className="text-sm italic sm:text-base" style={{ color: 'var(--text-muted)' }}>
+                  {edu.degree}
+                </p>
+                <span className="shrink-0 font-mono text-sm" style={{ color: 'var(--text-dim)' }}>
+                  {edu.period}
+                </span>
               </div>
             </div>
           ))}

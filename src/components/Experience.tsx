@@ -1,44 +1,86 @@
 'use client';
 
-const experiences = [
+type Highlight = { title: string; text: string };
+
+type ExperienceEntry = {
+  company: string;
+  location: string;
+  role: string;
+  period?: string;
+  type?: string;
+  highlights: Highlight[];
+  tech?: string[];
+};
+
+const experiences: ExperienceEntry[] = [
   {
-    role: 'Full Stack Developer',
-    company: 'Streebo Solutions Ltd.',
-    period: 'Jan 2024 – Present',
-    type: 'Full-time',
-    description: 'Leading development of enterprise-scale web applications, mentoring junior developers, and driving architectural decisions.',
-    highlights: ['Architected microservices backend using Node.js & Express', 'Reduced API response times by 40% via query optimization', 'Led a team of 4 for the LEAP Insurance Portal'],
-    tech: ['React', 'Node.js', 'AWS', 'MongoDB'],
-  },
-  {
-    role: 'Associate Full Stack Developer',
-    company: 'Streebo Solutions Ltd.',
-    period: 'Jul 2021 – Dec 2023',
-    type: 'Full-time',
-    description: 'Built and maintained full-stack features across multiple client projects, focusing on performance and code quality.',
-    highlights: ['Developed real-time chat features using Socket.io', 'Integrated AWS services for scalable file storage', 'Built insurance portal serving 10k+ daily users'],
-    tech: ['React', 'Node.js', 'Socket.io', 'MySQL'],
-  },
-  {
-    role: 'Software Engineering Intern',
-    company: 'Streebo Solutions Ltd.',
-    period: 'Jan 2021 – Jun 2021',
+    company: 'Kenpath Technology Pvt Ltd',
+    location: 'Bengaluru, KA',
+    role: 'Product Intern',
+    period: 'Jul. 2025 – Present',
     type: 'Internship',
-    description: 'Worked on frontend tasks, bug fixes, and gained hands-on experience with production codebases.',
-    highlights: ['Contributed to EApp mobile application UI', 'Fixed 30+ bugs across the insurance portal', 'Learned IBM MobileFirst Platform development'],
-    tech: ['Java', 'IBM MFP', 'HTML', 'CSS'],
+    highlights: [
+      {
+        title: 'Web Development:',
+        text: 'Engineered flexible and reusable web applications utilizing React.js, Angular, Node.js, and Express.js, implementing responsive design principles and component-based architecture.',
+      },
+      {
+        title: 'DevOps:',
+        text: 'Streamlined application deployment workflows by containerizing static web applications with Docker, reducing deployment time and ensuring consistent environments across development and production.',
+      },
+      {
+        title: 'Collaboration:',
+        text: 'Contributed to cross-functional development teams on multiple concurrent projects, gaining hands-on experience with full-stack JavaScript development and modern DevOps practices.',
+      },
+    ],
+    tech: ['React', 'Angular', 'Node.js', 'Express', 'Docker'],
+  },
+  {
+    company: 'Take it Smart PVT LTD',
+    location: 'Bengaluru, KA',
+    role: 'Data Analytics Intern',
+    period: 'Jun. 2024 – Aug. 2024',
+    type: 'Internship',
+    highlights: [
+      {
+        title: 'Power BI Dashboards:',
+        text: 'Developed comprehensive Power BI dashboards for operational analytics at Blinkit, enabling data-driven decision making through interactive visualizations and real-time performance monitoring.',
+      },
+      {
+        title: 'Business Analytics:',
+        text: 'Created advanced analytical dashboards for Zomato performance analysis and coffee sales trend monitoring, providing actionable insights to optimize business operations and identify market opportunities.',
+      },
+    ],
+    tech: ['Power BI', 'Analytics'],
+  },
+  {
+    company: 'ComedKares Innovations',
+    location: 'Bengaluru, KA',
+    role: 'Robotics Engineering Intern',
+    type: 'Internship',
+    highlights: [
+      {
+        title: 'Autonomous Robotics:',
+        text: 'Built autonomous line-following and obstacle-avoidance robots using IR sensors, ultrasonic sensors, and Arduino microcontrollers, implementing real-time sensor fusion and control algorithms.',
+      },
+      {
+        title: 'Computer Vision:',
+        text: 'Developed a lane-following robot incorporating computer vision techniques with Raspberry Pi, achieving precise path tracking and navigation through advanced image processing and machine learning algorithms.',
+      },
+    ],
+    tech: ['Arduino', 'Raspberry Pi', 'Computer Vision'],
   },
 ];
 
 export default function Experience() {
   return (
-    <section id="experience" className="px-4 pb-24 pt-10 sm:px-6 sm:pt-12 md:pt-14">
-      <div className="max-w-4xl mx-auto">
-        <div className="text-center mb-16">
+    <section id="experience" className="px-4 pb-8 pt-10 sm:px-6 sm:pb-10 sm:pt-12 md:pb-12 md:pt-14">
+      <div className="mx-auto max-w-4xl">
+        <div className="mb-16 text-center">
           <p className="mb-2 font-mono text-sm" style={{ color: 'var(--text-dim)' }}>
             02. experience
           </p>
-          <h2 className="text-3xl sm:text-4xl font-bold">
+          <h2 className="text-3xl font-bold sm:text-4xl">
             Work <span className="gradient-text">Experience</span>
           </h2>
         </div>
@@ -48,43 +90,65 @@ export default function Experience() {
 
           <div className="space-y-12">
             {experiences.map((exp, i) => (
-              <div key={i} className="relative pl-14 sm:pl-24">
+              <div key={`${exp.company}-${i}`} className="relative pl-14 sm:pl-24">
                 <div className="absolute left-2 top-1.5 h-5 w-5 rounded-full border-2 border-black bg-white shadow-[0_0_12px_rgba(255,255,255,0.35)] sm:left-6" />
 
-                <div className="rounded-xl p-6 card-hover border" style={{ backgroundColor: 'var(--card)', borderColor: 'var(--border)' }}>
-                  <div className="flex flex-wrap items-start justify-between gap-2 mb-3">
-                    <div>
-                      <h3 className="text-lg font-semibold" style={{ color: 'var(--text)' }}>{exp.role}</h3>
-                      <p className="font-medium" style={{ color: 'var(--text-muted)' }}>
-                        {exp.company}
-                      </p>
-                    </div>
-                    <div className="text-right">
-                      <span className="text-sm font-mono block" style={{ color: 'var(--text-dim)' }}>{exp.period}</span>
-                      <span className="mt-1 inline-block rounded-full border border-white/15 bg-white/5 px-2 py-0.5 text-xs text-white/80">
-                        {exp.type}
-                      </span>
+                <div className="card-hover rounded-xl border p-6" style={{ backgroundColor: 'var(--card)', borderColor: 'var(--border)' }}>
+                  <div className="mb-3 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                    <h3 className="text-lg font-semibold" style={{ color: 'var(--text)' }}>
+                      {exp.company}
+                    </h3>
+                    <span className="shrink-0 text-sm" style={{ color: 'var(--text-muted)' }}>
+                      {exp.location}
+                    </span>
+                  </div>
+
+                  <div className="mb-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
+                    <p className="flex items-start gap-2 text-sm italic sm:text-base" style={{ color: 'var(--text-muted)' }}>
+                      <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-white/50" aria-hidden />
+                      {exp.role}
+                    </p>
+                    <div className="flex shrink-0 flex-col items-end gap-1 text-right">
+                      {exp.period ? (
+                        <span className="font-mono text-sm italic" style={{ color: 'var(--text-dim)' }}>
+                          {exp.period}
+                        </span>
+                      ) : null}
+                      {exp.type ? (
+                        <span className="inline-block rounded-full border border-white/15 bg-white/5 px-2 py-0.5 text-xs text-white/80">
+                          {exp.type}
+                        </span>
+                      ) : null}
                     </div>
                   </div>
 
-                  <p className="text-sm mb-4" style={{ color: 'var(--text-muted)' }}>{exp.description}</p>
-
-                  <ul className="space-y-1.5 mb-4">
+                  <ul className="mb-4 space-y-3">
                     {exp.highlights.map((h, j) => (
-                      <li key={j} className="flex gap-2 text-sm" style={{ color: 'var(--text-muted)' }}>
-                        <span className="mt-0.5 text-white/50">▹</span>
-                        {h}
+                      <li key={j} className="flex gap-3 text-sm leading-relaxed sm:text-[0.9375rem]" style={{ color: 'var(--text-muted)' }}>
+                        <span className="mt-1.5 shrink-0 text-white/40" aria-hidden>
+                          ○
+                        </span>
+                        <span>
+                          <span className="font-semibold text-white/95">{h.title}</span>{' '}
+                          {h.text}
+                        </span>
                       </li>
                     ))}
                   </ul>
 
-                  <div className="flex flex-wrap gap-2">
-                    {exp.tech.map((t) => (
-                      <span key={t} className="text-xs px-2 py-1 rounded border font-mono" style={{ backgroundColor: 'var(--bg)', borderColor: 'var(--border)', color: 'var(--text-dim)' }}>
-                        {t}
-                      </span>
-                    ))}
-                  </div>
+                  {exp.tech && exp.tech.length > 0 ? (
+                    <div className="flex flex-wrap gap-2">
+                      {exp.tech.map((t) => (
+                        <span
+                          key={t}
+                          className="rounded border px-2 py-1 font-mono text-xs"
+                          style={{ backgroundColor: 'var(--bg)', borderColor: 'var(--border)', color: 'var(--text-dim)' }}
+                        >
+                          {t}
+                        </span>
+                      ))}
+                    </div>
+                  ) : null}
                 </div>
               </div>
             ))}

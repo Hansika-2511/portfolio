@@ -1,6 +1,6 @@
 # Portfolio
 
-Personal portfolio site built with Next.js — single-page layout with hero, about (stack + bio), experience, education, projects, achievements, contact, and footer.
+Personal portfolio site built with Next.js — single-page layout with hero, about (stack + bio), experience, education, contact, and footer.
 
 ## Stack
 
@@ -37,7 +37,7 @@ src/
 public/          # Static assets (profile image, etc.)
 ```
 
-Most copy and metadata live in **`src/site.ts`**. Section-specific lists (e.g. jobs, projects) are in their components under **`src/components/`**.
+Most copy and metadata live in **`src/site.ts`**. Section-specific lists (e.g. jobs, education) are in their components under **`src/components/`**.
 
 ## Customization
 
